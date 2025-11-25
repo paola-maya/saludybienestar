@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Centros de Salud Cercanos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #eef6ff;
+        }
+        header {
+            background: #0055aa;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        #searchBox {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0055aa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #003f7a;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .place {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Buscar Centro de Salud Cercano</h1>
+    <p>Ingresa tu dirección para ver hospitales, clínicas y centros médicos públicos o privados cerca de ti.</p>
+</header>
+
+<div id="searchBox">
+    <label>Ingresa tu dirección:</label>
+    <input type="text" id="address" placeholder="Ej: Calle 10 #25, Ciudad...">
+    <button onclick="buscarCentros()">Buscar Centros de Salud</button>
+</div>
+
+<div id="results"></div>
+
+<script>
+// Nota: Para funcionamiento real se necesita API de Google Maps.
+// Esta versión muestra resultados de ejemplo.
+
+function buscarCentros() {
+    const address = document.getElementById("address").value;
+    const results = document.getElementById("results");
+
+    if (address.trim() === "") {
+        results.innerHTML = "<p>Por favor ingresa una dirección.</p>";
+        return;
+    }
+
+    // Centros de salud de ejemplo
+    const samplePlaces = [
+        {
+            name: "Clínica Vida Sana",
+            type: "Privada",
+            distance: "1.2 km",
+            phone: "55 1234 5678"
+        },
+        {
+            name: "Centro de Salud Público No. 3",
+            type: "Pública",
+            distance: "2 km",
+            phone: "55 8765 4321"
+        },
+        {
+            name: "Hospital Bienestar General",
+            type: "Privado",
+            distance: "3.5 km",
+            phone: "55 9988 1122"
+        }
+    ];
+
+    let html = `<h2>Centros de salud cercanos a: <br><span style='color:#0055aa;'>${address}</span></h2>`;
+
+    samplePlaces.forEach(place => {
+        html += `
+            <div class='place'>
+                <h3>${place.name}</h3>
+                <p><strong>Tipo:</strong> ${place.type}</p>
+                <p><strong>Distancia:</strong> ${place.distance}</p>
+                <p><strong>Teléfono:</strong> ${place.phone}</p>
+            </div>
+        `;
+    });
+
+    results.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

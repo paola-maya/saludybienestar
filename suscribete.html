@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción al Plan de Salud y Bienestar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #e9f2ff;
+        }
+        header {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        form {
+            background: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #004080;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #003060;
+        }
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Inscripción a Nuestro Plan de Salud y Bienestar</h1>
+    <p>Únete y comienza a mejorar tu nutrición, ejercicio, bienestar mental y descanso.</p>
+</header>
+
+<form>
+    <h2>Formulario de Inscripción</h2>
+
+    <label for="nombre">Nombre Completo</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+
+    <label for="correo">Correo Electrónico</label>
+    <input type="email" id="correo" name="correo" placeholder="tuemail@ejemplo.com" required>
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="telefono" placeholder="Ingresa tu número" required>
+
+    <label for="plan">Selecciona tu Plan</label>
+    <select id="plan" name="plan" required>
+        <option value="">-- Selecciona una opción --</option>
+        <option value="basico">Plan Básico (Nutrición + Ejercicio)</option>
+        <option value="completo">Plan Completo (Nutrición + Ejercicio + Bienestar Mental)</option>
+        <option value="premium">Plan Premium (Incluye Descanso y Sueño)</option>
+    </select>
+
+    <label for="mensaje">Comentarios o Necesidades Especiales</label>
+    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí"></textarea>
+
+    <button type="submit">Enviar Inscripción</button>
+</form>
+
+<footer>
+    <p>&copy; 2025 Salud y Bienestar - Empresa del Proyecto</p>
+</footer>
+
+</body>
+</html>
